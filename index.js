@@ -14,6 +14,8 @@ client.once(Events.ClientReady, (c) => {
 client.on(Events.InteractionCreate, async (interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
+    console.log(`${interaction.user.tag} ran /${interaction.commandName}`);
+
     try {
         switch (interaction.commandName) {
             case 'ping':
@@ -40,4 +42,5 @@ client.on(Events.InteractionCreate, async (interaction) => {
     }
 })
 
+console.log("Client logging in with token...")
 client.login(process.env.DISCORD_TOKEN);

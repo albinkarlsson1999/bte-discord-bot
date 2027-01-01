@@ -9,6 +9,7 @@ async function botm(interaction) {
 
     const message = `We have a winner and it is ${discord_user}, MC username: ${player} with their build in ${country}! They will be awarded with the Build of the Month Winner role, a showcase on the BTE server and a warp in the special BOTM menu.`;
 
+
     await interaction.deferReply({ flags: MessageFlags.Ephemeral})
     const config = await loadConfig(interaction);
 
