@@ -1,4 +1,26 @@
-[
-  { "name":  "ping", "description":  "Check that the bot is alive"},
-  { "name":  "help", "description":  "Show all commands"}
-]
+  [
+    {
+      "name":  "ping",
+      "description":  "Check that the bot is alive"
+    },
+    {
+      "name":  "help",
+      "description":  "Show all commands"
+    },
+    {
+      "name":"botm",
+      "description":"Set Build Of the Month winner",
+      "default_member_permissions": "32",
+      "options": [
+        {
+          "name": "Player", "description":"Minecraft name", "type":"3", "required":"true"
+        },{
+          "name":"Player", "description":"Discord name", "type":"3", "required":"true"
+        },{
+          "name":"Build", "description":"The buildings name", "type":"3", "required":"true"
+        },{
+          "name":"Image", "description":"The buildings image", "type":"11", "required":"true"
+        }
+      ]
+    }
+  ]
