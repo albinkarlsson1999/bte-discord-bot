@@ -7,12 +7,16 @@ async function botm(interaction) {
     const image = interaction.options.getAttachment('image');
 
     const message = `We have a winner and it is ${discord_user}, MC username: ${player} with their build in ${country}! They will be awarded with the Build of the Month Winner role, a showcase on the BTE server and a warp in the special BOTM menu.`;
-    const channel = await interaction.client.channels.fetch(process.env.BOTM_CHANNEL_ID)
 
     await interaction.deferReply({ flags: MessageFlags.Ephemeral})
 
+    const channel = await interaction.client.channels.fetch(process.env.BOTM_CHANNEL_ID);
     await channel.send({ content: message, files: [image.url] });
-    await interaction.editReply("Winner posted");
+
+    const member = await interaction.guild.members.fetch(discord_user.id);
+    await member.roles.add(process.env.BOTM_ROLE_ID);
+
+    await interaction.editReply('Winner posted');
 }
 
 module.exports = { botm };
