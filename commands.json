@@ -17,5 +17,14 @@
         { "name": "country", "description": "Country of the build", "type": 3, "required": true },
         { "name": "image", "description": "Image of the build", "type": 11, "required": true }
       ]
+    },
+    {
+      "name": "config",
+      "description": "Change bot settings",
+      "default_member_permissions": 32,
+      "options": [
+        { "name": "channel", "description": "Channel for BOTM winners", "type": 7, "required": false },
+        { "name": "role", "description": "Role for BOTM winners", "type": 8, "required": false }
+      ]
     }
   ]

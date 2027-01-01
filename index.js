@@ -3,6 +3,8 @@ const {ping, help} = require('./commands/basic.js')
 
 const {Client, Events, GatewayIntentBits} = require('discord.js');
 const {botm} = require("./commands/botm");
+const {config} = require("dotenv");
+const { updateConfig } = require('./commands/config.js');
 const client = new Client({intents: [GatewayIntentBits.Guilds]});
 
 client.once(Events.ClientReady, (c) => {
@@ -25,6 +27,13 @@ client.on(Events.InteractionCreate, async (interaction) => {
             case 'botm':
                 await botm(interaction);
                 break;
+
+            case 'config':
+                await updateConfig(interaction);
+                break;
+
+                default:
+                    console.log(`Unknown command: ${interaction.commandName}`);
         }
     } catch (err) {
         console.error(err);
