@@ -1,6 +1,7 @@
 require('dotenv').config();
+const {ping, help} = require('./commands/basic.js')
 
-const { Client, Events, GatewayIntentBits} = require('discord.js');
+const {Client, Events, GatewayIntentBits} = require('discord.js');
 const client = new Client({intents: [GatewayIntentBits.Guilds]});
 
 client.once(Events.ClientReady, (c) => {

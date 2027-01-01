@@ -1,5 +1,5 @@
 require('dotenv').config();
-const {REST, Routes, SlashCommandBuilder} = require('discord.js');
+const {REST, Routes} = require('discord.js');
 
 const rest = new REST().setToken(process.env.DISCORD_TOKEN);
 const adress = Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID);
