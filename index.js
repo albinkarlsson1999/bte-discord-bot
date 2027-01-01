@@ -10,8 +10,18 @@ client.once(Events.ClientReady, (c) => {
 client.on(Events.InteractionCreate, async (interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
-    if (interaction.commandName === 'ping') {
-        await interaction.reply('pong!')
+    try {
+        switch (interaction.commandName) {
+            case 'ping':
+                await ping(interaction);
+                break;
+
+            case 'help':
+                await help(interaction);
+                break;
+        }
+    } catch (err) {
+        console.error(err);
     }
 })
 
