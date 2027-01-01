@@ -1,0 +1,4 @@
+[
+  { "name":  "ping", "description":  "Check that the bot is alive"},
+  { "name":  "help", "description":  "Show all commands"}
+]
